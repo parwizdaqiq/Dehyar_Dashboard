@@ -1,0 +1,36 @@
+<div class="users-page">
+  <div class="page-header">
+    <div>
+      <h2>Users Management</h2>
+      <p>Manage all Dehyar users</p>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Phone</th>
+          <th>Role</th>
+          <th>Last Seen</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (user of users(); track user.id) {
+          <tr>
+            <td>{{ user.id }}</td>
+            <td>{{ user.name }} {{ user.lastName }}</td>
+            <td>{{ user.phoneNumber }}</td>
+            <td>
+              <span class="role">{{ user.role }}</span>
+            </td>
+            <td>{{ user.lastSeenAt || 'N/A' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
